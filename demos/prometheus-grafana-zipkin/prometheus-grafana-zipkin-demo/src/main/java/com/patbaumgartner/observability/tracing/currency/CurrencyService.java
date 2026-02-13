@@ -2,7 +2,6 @@ package com.patbaumgartner.observability.tracing.currency;
 
 import java.util.List;
 
-
 import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Service;
 

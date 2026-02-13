@@ -46,21 +46,21 @@ public class BeerCustomMetricsController {
 		timer = meterRegistry.timer("beer.orderTimings");
 
 		gauge = Gauge.builder("beer.ordersInQueue", orders, Collection::size)
-				.description("Number of unserved orders")
-				.register(meterRegistry);
+			.description("Number of unserved orders")
+			.register(meterRegistry);
 
 		distributionSummary = DistributionSummary.builder("beer.prices")
-				.description("Oder price summary distribution")
-				.baseUnit("EUR")
-				.register(meterRegistry);
+			.description("Oder price summary distribution")
+			.baseUnit("EUR")
+			.register(meterRegistry);
 
 		// 1 create a counter
 		lightOrderCounter = meterRegistry.counter("beer.orders", "type", "light");
 		// 2 create a counter using the fluent API
 		aleOrderCounter = Counter.builder("beer.orders")
-				.tag("type", "ale")
-				.description("The number of orders ever placed for Ale beers")
-				.register(meterRegistry);
+			.tag("type", "ale")
+			.description("The number of orders ever placed for Ale beers")
+			.register(meterRegistry);
 	}
 
 	@Data
@@ -93,7 +93,8 @@ public class BeerCustomMetricsController {
 				// Record the prices
 				distributionSummary.record(order.getPrice());
 				Thread.sleep(random.nextInt(5));
-			} catch (InterruptedException e) {
+			}
+			catch (InterruptedException e) {
 				throw new RuntimeException(e);
 			}
 		});
@@ -101,7 +102,8 @@ public class BeerCustomMetricsController {
 		// Count the light and ale beers
 		if ("light".equals(order.getType())) {
 			lightOrderCounter.increment(1.0);
-		} else if ("ale".equals(order.getType())) {
+		}
+		else if ("ale".equals(order.getType())) {
 			aleOrderCounter.increment();
 		}
 	}

@@ -28,7 +28,7 @@ services:
 
   zipkin:
     container_name: zipkin
-    image: openzipkin/zipkin:3.5.1
+    image: ghcr.io/openzipkin-contrib/zipkin-otel
     environment:
       - STORAGE_TYPE=mem
     ports:

@@ -3,7 +3,6 @@ package com.patbaumgartner.observability.tracing.currency;
 import java.util.ArrayList;
 import java.util.List;
 
-
 import jakarta.persistence.*;
 
 import lombok.*;
